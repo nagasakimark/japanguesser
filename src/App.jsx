@@ -8,23 +8,24 @@ import pinGreen from './assets/images/pin-green.png';
 import logo from './assets/images/logo.png';
 
 const ROUNDS = [
+	// Update these with Japan locations and Mapillary embeds later
 	{
-		embed: 'https://schools.360cities.net/image/embed/xj5P924JH77Gm-_TzpvGMA',
-		lat: 40.7576,
-		lng: -73.985881,
-		label: 'Times Square, New York, America',
+		embed: 'https://schools.360cities.net/image/embed/rEitXciqLpPvJV08h1Qqkw',
+		lat: 35.657002,
+		lng: 139.745458,
+		label: 'Tokyo Tower, Tokyo',
 	},
 	{
-		embed: 'https://schools.360cities.net/image/embed/WtXQtfl3z1xOquFIKZxRKg',
-		lat: 51.51274803826184,
-		lng: -0.08351298054934982,
-		label: 'Leadenhall Market, London, The UK',
+		embed: 'https://schools.360cities.net/image/embed/5uH77vfjm4SHPABL1fXYvQ',
+		lat: 34.968101,
+		lng: 135.777750,
+		label: 'Fushimi Inari Taisha, Kyoto',
 	},
 	{
-		embed: 'https://schools.360cities.net/image/embed/KfS7hpIbhzHGhuloCpDLBw',
-		lat: -33.85777946653259,
-		lng: 151.21427994751795,
-		label: 'Sydney Opera House, Sydney, Australia',
+		embed: 'https://schools.360cities.net/image/embed/yltjV1-Kqa3OA5MheEYopQ',
+		lat: 34.29724891646697,
+		lng: 132.31893134072322,
+		label: 'Itsukushima Shrine, Hiroshima',
 	},
 ];
 
@@ -123,7 +124,7 @@ function App() {
 	return (
 		<div className="container" style={{ position: 'fixed', inset: 0, minHeight: '100vh', width: '100vw', padding: 0, margin: 0, overflow: 'hidden', display: 'flex', flexDirection: 'column', boxSizing: 'border-box' }}>
 			<div style={{ margin: 0, textAlign: 'center', flex: '0 0 auto', padding: '8px 0' }}>
-				<img src={logo} alt="Globe Guesser" style={{ height: 'clamp(40px,4vw,80px)', maxWidth: '100%' }} />
+				   <img src={logo} alt="Japan Guesser" style={{ height: 'clamp(40px,4vw,80px)', maxWidth: '100%' }} />
 			</div>
 			{!finished ? (
 				<div
@@ -194,31 +195,31 @@ function App() {
 								boxSizing: 'border-box',
 							}}
 						>
-							<MapContainer
-								center={[20, 0]}
-								zoom={mapExpanded ? 2 : 1}
-								key={mapExpanded ? 'expanded' : 'normal'}
-								style={{
-									height: '100%',
-									width: '100%',
-									borderRadius: 0,
-									boxShadow: '0 2px 8px #0002',
-									boxSizing: 'border-box',
-								}}
-								attributionControl={false}
-								maxBounds={[[-85, -180], [85, 180]]}
-								maxBoundsViscosity={1.0}
-								minZoom={1}
-								maxZoom={10}
-							>
-								<TileLayer 
-									url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-									noWrap={true}
-									bounds={[[-85, -180], [85, 180]]}
-								/>
-								<LocationPicker onPick={!showResult && !showConfirm ? setGuessLatLng : undefined} disabled={showResult || showConfirm} />
-								{guessLatLng && <Marker position={guessLatLng} icon={USER_MARKER} />}
-							</MapContainer>
+							   <MapContainer
+								   center={[36, 138]}
+								   zoom={mapExpanded ? 5 : 4}
+								   key={mapExpanded ? 'expanded' : 'normal'}
+								   style={{
+									   height: '100%',
+									   width: '100%',
+									   borderRadius: 0,
+									   boxShadow: '0 2px 8px #0002',
+									   boxSizing: 'border-box',
+								   }}
+								   attributionControl={false}
+								   maxBounds={[[20, 115], [50, 155]]}
+								   maxBoundsViscosity={1.0}
+								   minZoom={3}
+								   maxZoom={18}
+							   >
+								   <TileLayer 
+									   url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+									   noWrap={true}
+									   bounds={[[20, 115], [50, 155]]}
+								   />
+								   <LocationPicker onPick={!showResult && !showConfirm ? setGuessLatLng : undefined} disabled={showResult || showConfirm} />
+								   {guessLatLng && <Marker position={guessLatLng} icon={USER_MARKER} />}
+							   </MapContainer>
 							<button
 								style={{
 									position: 'absolute',
@@ -293,21 +294,22 @@ function App() {
 	<div className="modal">
 		<div className="modal-content" style={{ width: 900, maxWidth: '99vw', padding: 0, overflow: 'hidden', background: '#fff', maxHeight: '90vh', display: 'flex', flexDirection: 'row', alignItems: 'stretch', justifyContent: 'center' }}>
 			<div style={{ flex: 1.5, minWidth: 600, maxWidth: 900, display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#eee', height: '100%' }}>
-				<MapContainer
-					center={guessLatLng}
-					zoom={2}
-					style={{ height: 520, width: 880 }}
-					attributionControl={false}
-					maxBounds={[[-85, -180], [85, 180]]}
-					maxBoundsViscosity={1.0}
-				>
-					<TileLayer 
-						url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-						noWrap={true}
-						bounds={[[-85, -180], [85, 180]]}
-					/>
-					<Marker position={guessLatLng} icon={USER_MARKER} />
-				</MapContainer>
+				   <MapContainer
+					   center={guessLatLng}
+					   zoom={12}
+					   style={{ height: 520, width: 880 }}
+					   attributionControl={false}
+					   maxBounds={[[20, 115], [50, 155]]}
+					   maxBoundsViscosity={1.0}
+					   maxZoom={18}
+				   >
+					   <TileLayer 
+						   url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+						   noWrap={true}
+						   bounds={[[20, 115], [50, 155]]}
+					   />
+					   <Marker position={guessLatLng} icon={USER_MARKER} />
+				   </MapContainer>
 			</div>
 			<div style={{ flex: 1, minWidth: 320, maxWidth: 400, padding: '2.5em 2em', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', background: '#fff', height: '100%' }}>
 				<h2 style={{ margin: 0, fontSize: 28, color: '#388e3c' }}>確認</h2>
@@ -412,36 +414,13 @@ function MapController({ guess, correct }) {
 }
 
 function ResultMap({ guess, correct }) {
-	// Calculate the shortest path that stays within map bounds
+	// Calculate the shortest path that stays within Japan bounds
 	const getShortestPath = (point1, point2) => {
-		const [lat1, rawLng1] = point1;
-		const [lat2, rawLng2] = point2;
-		
-		const normalizeLng = (lng) => {
-			let normalized = ((lng + 180) % 360) - 180;
-			if (normalized < -180) normalized += 360;
-			return normalized;
-		};
-		
-		const lng1 = normalizeLng(rawLng1);
-		const lng2 = normalizeLng(rawLng2);
-		
-		// Calculate the direct difference
-		const directDiff = lng2 - lng1;
-		
-		// If the difference is more than 180 degrees, it's shorter to go the other way
-		// But we want to keep the line visible on the map, so we don't cross the date line
-		let finalLng2 = lng2;
-		
-		if (Math.abs(directDiff) > 180) {
-			// The points are far apart - keep them as they are for visual clarity
-			// This will draw the "long way" but keeps the line visible on the map
-			finalLng2 = lng2;
-		}
-		
+		const [lat1, lng1] = point1;
+		const [lat2, lng2] = point2;
 		return [
 			[lat1, lng1],
-			[lat2, finalLng2]
+			[lat2, lng2]
 		];
 	};
 
@@ -449,35 +428,30 @@ function ResultMap({ guess, correct }) {
 	if (guess && correct) {
 		polylinePositions = getShortestPath(guess, correct);
 	}
-	
-	const worldBounds = [
-		[-85, -180],
-		[85, 180]
+
+	const japanBounds = [
+		[20, 115],
+		[50, 155]
 	];
 
-	const normalizeLng = (lng) => {
-		let normalized = ((lng + 180) % 360) - 180;
-		if (normalized < -180) normalized += 360;
-		return normalized;
-	};
-	
 	return (
 		<MapContainer
-			center={guess || [20, 0]}
-			zoom={2}
+			center={guess || [36, 138]}
+			zoom={5}
 			style={{ height: 520, width: 880 }}
 			attributionControl={false}
-			maxBounds={worldBounds}
+			maxBounds={japanBounds}
 			maxBoundsViscosity={1.0}
+			maxZoom={18}
 		>
 			<TileLayer 
 				url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
 				noWrap={true}
-				bounds={worldBounds}
+				bounds={japanBounds}
 			/>
 			<MapController guess={guess} correct={correct} />
-			{guess && <Marker position={[guess[0], normalizeLng(guess[1])]} icon={USER_MARKER} />}
-			{correct && <Marker position={[correct[0], normalizeLng(correct[1])]} icon={GREEN_MARKER} />}
+			{guess && <Marker position={guess} icon={USER_MARKER} />}
+			{correct && <Marker position={correct} icon={GREEN_MARKER} />}
 			{polylinePositions && <Polyline positions={polylinePositions} color="red" weight={3} />}
 		</MapContainer>
 	);
